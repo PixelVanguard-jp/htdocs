@@ -145,7 +145,7 @@
 
     <!-- Google Docs API / キャッシュ & レンダリングロジック -->
     <script>
-        const API_URL = 'https://script.google.com/macros/s/AKfycbydLNfEJnI4CMJ3WRTBnRD7CsV5nXaqHwPaJVsGqhLrZZL-AixubmMPJty6GVGnIfE4fw/exec';
+        const API_URL = 'https://script.google.com/macros/s/AKfycbwF-3oaTZm3YohOn0K_hDsM9pryLZYCP2vRtdlwSh0iuNhq0E8OyjCAonb86jE1r9fAlA/exec';
         
         const CACHE_KEY_DATA = 'doc_cache_tabs_data_v3';
         const CACHE_KEY_DATE = 'doc_cache_tabs_date_v3';
@@ -166,7 +166,7 @@
             }
 
             try {
-                const response = await fetch(API_URL);
+                const response = await fetch(API_URL, { redirect: "follow" });
                 const data = await response.json();
 
                 if (data.status !== 'success') {
