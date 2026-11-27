@@ -31,10 +31,16 @@
             --active-bg: rgba(102, 252, 241, 0.15);
         }
 
+        /* Fixed Header Overlap */
+        body { padding-top: 70px; }
+
         /* スマホ用オーバーレイ */
         .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); z-index: 1005; }
-        .layout-container { display: flex; flex: 1; max-width: 1400px; width: 100%; margin: 0 auto; position: relative; height: calc(100vh - 65px); }
-        aside.sidebar { width: 320px; background: rgba(11, 12, 16, 0.6); backdrop-filter: blur(10px); border-right: 1px solid var(--border-color); overflow-y: auto; padding: 24px; flex-shrink: 0; transition: transform 0.3s ease; z-index: 1010; }
+        
+        .layout-container { display: flex; flex: 1; max-width: 1400px; width: 100%; margin: 0 auto; position: relative; min-height: calc(100vh - 70px); }
+        
+        aside.sidebar { width: 320px; height: calc(100vh - 70px); position: sticky; top: 70px; background: rgba(11, 12, 16, 0.6); backdrop-filter: blur(10px); border-right: 1px solid var(--border-color); overflow-y: auto; padding: 24px; flex-shrink: 0; transition: transform 0.3s ease; z-index: 1010; }
+        
         aside.sidebar h3 { color: var(--primary-color); font-size: 1.1rem; margin-bottom: 16px; border-bottom: 2px solid var(--primary-color); padding-bottom: 8px; letter-spacing: 1px; text-shadow: 0 0 8px rgba(102, 252, 241, 0.3); }
         #nav-list { list-style: none; }
         .tab-nav-item { margin-bottom: 10px; }
@@ -51,9 +57,11 @@
         .toc-h1 { font-weight: bold; color: var(--heading-color) !important; }
         .toc-h2 { padding-left: 10px !important; }
         .toc-h3 { padding-left: 20px !important; font-size: 0.8rem !important; color: #808893 !important; }
+        
         main.main-content { flex: 1; padding: 40px; overflow-y: auto; background: var(--panel-bg); backdrop-filter: blur(10px); margin: 20px; border: 1px solid var(--border-color); border-radius: 8px; box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37); }
         .tab-pane { display: none; }
         .tab-pane.active { display: block; }
+        
         .tab-pane h1 { color: var(--primary-color); font-size: 1.8rem; margin-bottom: 20px; border-bottom: 2px solid var(--primary-color); padding-bottom: 8px; text-shadow: 0 0 10px rgba(102, 252, 241, 0.3); }
         .tab-pane h2 { color: var(--heading-color); font-size: 1.3rem; margin: 28px 0 14px; display: flex; align-items: center; }
         .tab-pane h2::before { content: ""; display: inline-block; width: 6px; height: 16px; background: var(--secondary-color); margin-right: 10px; border-radius: 2px; }
@@ -68,10 +76,19 @@
         .tab-pane th, .tab-pane td { padding: 12px 16px; border-bottom: 1px solid var(--border-subtle); text-align: left; min-width: 120px; }
         .tab-pane th { background-color: rgba(69, 162, 158, 0.2); color: var(--primary-color); font-weight: 600; white-space: nowrap; }
         .tab-pane tr:nth-child(even) { background-color: rgba(255, 255, 255, 0.02); }
+        /* Line marker style for em */
+        .tab-pane em {
+            font-style: normal;
+            background: linear-gradient(transparent 60%, rgba(0, 240, 255, 0.3) 60%);
+            padding: 0 2px;
+            font-weight: bold;
+        }
+
+        
         @media screen and (max-width: 768px) {
             .menu-toggle-btn { display: block; }
-            .layout-container { height: calc(100vh - 65px); }
-            aside.sidebar { position: fixed; top: 65px; left: 0; width: 280px; height: calc(100vh - 65px); transform: translateX(-100%); background: rgba(11, 12, 16, 0.95); }
+            .layout-container { min-height: calc(100vh - 70px); }
+            aside.sidebar { position: fixed; top: 70px; left: 0; width: 280px; height: calc(100vh - 70px); transform: translateX(-100%); background: rgba(11, 12, 16, 0.95); }
             body.sidebar-open aside.sidebar { transform: translateX(0); }
             body.sidebar-open .sidebar-overlay { display: block; }
             main.main-content { margin: 12px; padding: 20px; width: calc(100% - 24px); }
