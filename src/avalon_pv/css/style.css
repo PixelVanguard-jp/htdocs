@@ -82,7 +82,7 @@
     .logo-mark {
       width: 32px;
       height: 32px;
-      background: url(../assets/img/AVALON_logo.png) no-repeat center center / contain;
+      background: url(../img/AVALON_logo.png) no-repeat center center / contain;
       flex-shrink: 0;
     }
     
@@ -699,7 +699,7 @@
       background-position: center;
     }
     .link-icon--official {
-      background-image: url('../assets/img/PixelVanguard__icon.png');
+      background-image: url('../img/PixelVanguard__icon.png');
     }
     .link-icon--discord {
       background-image: url('./img/icon_discord.png');
