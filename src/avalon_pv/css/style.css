@@ -333,7 +333,7 @@
       color: #fff;
       font-family: var(--font-cyber);
       font-weight: 900;
-      font-size: 1.1rem;
+      font-size: 1.3rem;
       text-transform: uppercase;
       text-decoration: none;
       border-radius: 6px;
@@ -414,7 +414,7 @@
     
     .coupon-code {
       font-family: var(--font-pixel);
-      font-size: 1.1rem;
+      font-size: 1.3rem;
       color: var(--green-accent);
       letter-spacing: 2px;
     }
@@ -822,7 +822,7 @@
       }
       
       .logo-text {
-        font-size: 1.1rem;
+        font-size: 1.3rem;
       }
 
       .coupon-card {
